@@ -1,0 +1,7 @@
+flask==2.3.3
+flask-socketio==5.3.6
+flask-cors==4.0.0
+markdown==3.5.1
+latex2mathml==3.0.0
+python-socketio==5.9.0
+eventlet==0.33.3

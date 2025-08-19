@@ -4,5 +4,11 @@
     "name": "User_nGogo",
     "room": null,
     "authenticated": false
+  },
+  "aaur0x0J9aSSO9BdAAAC": {
+    "id": "aaur0x0J9aSSO9BdAAAC",
+    "name": "123456Zhe",
+    "room": "游记",
+    "authenticated": true
   }
 }
