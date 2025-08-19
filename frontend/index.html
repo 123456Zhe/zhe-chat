@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聊天室</title>
+    <!-- 预加载Font Awesome图标字体 -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <!-- 更新到最新版本的Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdmirror.com/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdmirror.com/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <!-- 认证页面 -->
+    <div id="auth-container" class="auth-container">
+        <div class="auth-box">
+            <div class="logo">
+                <i class="fas fa-comments"></i>
+                <h1>聊天室</h1>
+            </div>
+            
+            <!-- 登录表单 -->
+            <div id="login-form" class="auth-form active">
+                <h2>登录</h2>
+                <div class="form-group">
+                    <label for="login-username">用户名</label>
+                    <input type="text" id="login-username" placeholder="请输入用户名">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">密码</label>
+                    <input type="password" id="login-password" placeholder="请输入密码">
+                </div>
+                <button id="login-btn" class="submit-btn">登录</button>
+                <p class="toggle-form">还没有账号？<span onclick="showRegisterForm()">立即注册</span></p>
+            </div>
+            
+            <!-- 注册表单 -->
+            <div id="register-form" class="auth-form">
+                <h2>注册</h2>
+                <div class="form-group">
+                    <label for="register-username">用户名</label>
+                    <input type="text" id="register-username" placeholder="请设置用户名">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">密码</label>
+                    <input type="password" id="register-password" placeholder="请设置密码">
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">确认密码</label>
+                    <input type="password" id="register-confirm-password" placeholder="请再次输入密码">
+                </div>
+                <button id="register-btn" class="submit-btn">注册</button>
+                <p class="toggle-form">已有账号？<span onclick="showLoginForm()">立即登录</span></p>
+            </div>
+            
+            <div id="auth-error" class="auth-error"></div>
+        </div>
+    </div>
+
+    <!-- 聊天界面（默认隐藏） -->
+    <div class="chat-container hidden" id="chat-container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-comments"></i>
+                <h1>聊天室</h1>
+            </div>
+
+            <div class="room-creation">
+                <input type="text" id="new-room-name" placeholder="输入房间名称...">
+                <button id="create-room-btn"><i class="fas fa-plus"></i></button>
+            </div>
+
+            <div class="rooms-list">
+                <h2>房间列表</h2>
+                <ul id="rooms-container"></ul>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="details">
+                    <p id="username-display">未命名用户</p>
+                    <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> 退出登录</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主聊天区域 -->
+        <div class="chat-main" id="chat-main">
+            <div class="chat-header">
+                <h2 id="current-room-name">请选择或创建房间</h2>
+                <button id="leave-room-btn" class="hidden"><i class="fas fa-sign-out-alt"></i> 离开房间</button>
+            </div>
+
+            <div class="chat-messages" id="chat-messages"></div>
+
+            <div class="message-form" id="message-form">
+                <div class="formatting-tools">
+                    <button title="粗体" onclick="formatText('**粗体**')"><i class="fas fa-bold"></i></button>
+                    <button title="斜体" onclick="formatText('*斜体*')"><i class="fas fa-italic"></i></button>
+                    <button title="链接" onclick="formatText('[链接文本](url)')"><i class="fas fa-link"></i></button>
+                    <button title="代码" onclick="formatText('`代码`')"><i class="fas fa-code"></i></button>
+                    <button title="行内公式" onclick="formatText('$公式$')"><i class="fas fa-square-root-alt"></i></button>
+                    <button title="块级公式" onclick="formatText('$$公式$$')"><i class="fas fa-calculator"></i></button>
+                </div>
+                <textarea id="message-input" placeholder="输入消息..."></textarea>
+                <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 用户名修改弹窗 -->
+    <div class="modal" id="name-modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>更改用户名</h2>
+            <input type="text" id="new-username" placeholder="输入新用户名...">
+            <button id="confirm-name-btn">确认</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
